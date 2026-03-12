@@ -1,0 +1,11 @@
+path	kind	class	size_bytes	sha256	notes
+corpus/generated/valid_cbr_128.mp3	valid	cbr	16718	f896a8f11b66c1d415e003e4815638cdfde1582a5ab85e5fd44af794c07f26dd	128 kbps CBR baseline without Xing/Info tag
+corpus/generated/valid_vbr_q4.mp3	valid	vbr	5282	0bb4ae8a6f69f2931f003f6a6d939de782ac43a3532e90c405ad24b09bc08fa3	VBR baseline with ffmpeg/libmp3lame Xing tag
+corpus/generated/valid_lowrate_32.mp3	valid	lowrate	4180	fe7a7db39cf65e188e02a632c596f3464eb7d8f9ea19956236ef02dadc1363f5	32 kbps low-bitrate baseline, first frame size 104 bytes
+corpus/generated/valid_lowrate_info.mp3	valid	lowrate_info	4388	36ea7b88711e5a4c752b7f6c51246b5e03cac9cb6e7dbe90ba0a05bb7b692c85	32 kbps baseline with ffmpeg-generated Info/Xing metadata path
+corpus/truncated_tail_vbr.mp3	malformed	truncated_tail	5154	288b2f6522053bf91a8ec72b32dd1dd2b9c12ff2fb8992845c3e560f5234cb4c	Valid VBR file truncated at tail by 128 bytes
+corpus/truncated_first_frame_lowrate_80.mp3	malformed	truncated_first_frame	80	d73fba84f20cb97f44c46141b3ba1126028aca1dd59c2cfae5759944e5498441	Low-bitrate file cut to 80 bytes inside the first frame
+corpus/truncated_lowrate_info_96.mp3	malformed	truncated_info	96	138f3bff7fd08f0843add192252e3249269227e2c3a119a103acdc1e7d088726	Metadata-bearing low-bitrate file truncated to 96 bytes
+corpus/minimp3_issue134_xing_all_flags.mp3	malformed	forged_xing_all_flags	104	62d21e6ab0a1a353fce91d3ab6a53d92d865a6a98bfeb59f3e65a37b359166de	Targeted issue #134 regression: forged Xing + flags=0x0F at tag offset 36
+corpus/minimp3_issue134_info_all_flags.mp3	malformed	forged_info_all_flags	104	2f97186170551a68f1ab7f813353bd39a2589125f7bfc65b0e4d9b88651bc6ab	Targeted issue #134 regression: forged Info + flags=0x0F at tag offset 36
+corpus/forged_xing_toc_only_120.mp3	malformed	forged_xing_toc_only	120	955a1705e899feda439cd9c5f6ae6c061d9acac99206d184afd553df2b3b88de	Forged Xing path with FRAMES+TOC flags and 120-byte allocation

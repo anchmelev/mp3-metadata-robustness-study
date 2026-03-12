@@ -1,0 +1,61 @@
+sanitizer	decoder	input	kind	class	size_bytes	returncode	behavior	finding_source	finding_type	stdout	stderr_head
+asan	minimp3	corpus/generated/valid_cbr_128.mp3	valid	cbr	16718	0	valid_accept	none		status=success samples=92160 hz=44100 channels=2 avg_bitrate_kbps=128	
+asan	minimp3	corpus/generated/valid_vbr_q4.mp3	valid	vbr	5282	0	valid_accept	none		status=success samples=88200 hz=44100 channels=2 avg_bitrate_kbps=39	
+asan	minimp3	corpus/generated/valid_lowrate_32.mp3	valid	lowrate	4180	0	valid_accept	none		status=success samples=92160 hz=44100 channels=2 avg_bitrate_kbps=32	
+asan	minimp3	corpus/generated/valid_lowrate_info.mp3	valid	lowrate_info	4388	0	valid_accept	none		status=success samples=88200 hz=44100 channels=2 avg_bitrate_kbps=32	
+asan	minimp3	corpus/truncated_tail_vbr.mp3	malformed	truncated_tail	5154	0	malformed_success	none		status=success samples=85342 hz=44100 channels=2 avg_bitrate_kbps=37	
+asan	minimp3	corpus/truncated_first_frame_lowrate_80.mp3	malformed	truncated_first_frame	80	0	silent_malformed_parse	none		status=success samples=0 hz=0 channels=0 avg_bitrate_kbps=0	
+asan	minimp3	corpus/truncated_lowrate_info_96.mp3	malformed	truncated_info	96	0	silent_malformed_parse	none		status=success samples=0 hz=0 channels=0 avg_bitrate_kbps=0	
+asan	minimp3	corpus/minimp3_issue134_xing_all_flags.mp3	malformed	forged_xing_all_flags	104	-6	sanitizer_finding	asan	heap-buffer-overflow		=================================================================
+asan	minimp3	corpus/minimp3_issue134_info_all_flags.mp3	malformed	forged_info_all_flags	104	-6	sanitizer_finding	asan	heap-buffer-overflow		=================================================================
+asan	minimp3	corpus/forged_xing_toc_only_120.mp3	malformed	forged_xing_toc_only	120	0	silent_malformed_parse	none		status=success samples=0 hz=0 channels=0 avg_bitrate_kbps=0	
+asan	dr_mp3	corpus/generated/valid_cbr_128.mp3	valid	cbr	16718	0	valid_accept	none		status=success frames=46080 sample_rate=44100 channels=2	
+asan	dr_mp3	corpus/generated/valid_vbr_q4.mp3	valid	vbr	5282	0	valid_accept	none		status=success frames=44100 sample_rate=44100 channels=2	
+asan	dr_mp3	corpus/generated/valid_lowrate_32.mp3	valid	lowrate	4180	0	valid_accept	none		status=success frames=46080 sample_rate=44100 channels=2	
+asan	dr_mp3	corpus/generated/valid_lowrate_info.mp3	valid	lowrate_info	4388	0	valid_accept	none		status=success frames=44100 sample_rate=44100 channels=2	
+asan	dr_mp3	corpus/truncated_tail_vbr.mp3	malformed	truncated_tail	5154	0	malformed_success	none		status=success frames=42671 sample_rate=44100 channels=2	
+asan	dr_mp3	corpus/truncated_first_frame_lowrate_80.mp3	malformed	truncated_first_frame	80	1	safe_reject	none		status=reject frames=0 sample_rate=0 channels=0	
+asan	dr_mp3	corpus/truncated_lowrate_info_96.mp3	malformed	truncated_info	96	1	safe_reject	none		status=reject frames=0 sample_rate=0 channels=0	
+asan	dr_mp3	corpus/minimp3_issue134_xing_all_flags.mp3	malformed	forged_xing_all_flags	104	-6	sanitizer_finding	asan	heap-buffer-overflow		=================================================================
+asan	dr_mp3	corpus/minimp3_issue134_info_all_flags.mp3	malformed	forged_info_all_flags	104	-6	sanitizer_finding	asan	heap-buffer-overflow		=================================================================
+asan	dr_mp3	corpus/forged_xing_toc_only_120.mp3	malformed	forged_xing_toc_only	120	1	safe_reject	none		status=reject frames=0 sample_rate=0 channels=0	
+asan	libmad	corpus/generated/valid_cbr_128.mp3	valid	cbr	16718	0	valid_accept	none		status=success frames=39 samples=89856 errors=0 run_result=0	
+asan	libmad	corpus/generated/valid_vbr_q4.mp3	valid	vbr	5282	0	valid_accept	none		status=success frames=40 samples=92160 errors=0 run_result=0	
+asan	libmad	corpus/generated/valid_lowrate_32.mp3	valid	lowrate	4180	0	valid_accept	none		status=success frames=39 samples=89856 errors=0 run_result=0	
+asan	libmad	corpus/generated/valid_lowrate_info.mp3	valid	lowrate_info	4388	0	valid_accept	none		status=success frames=40 samples=92160 errors=0 run_result=0	
+asan	libmad	corpus/truncated_tail_vbr.mp3	malformed	truncated_tail	5154	0	malformed_success	none		status=success frames=39 samples=89856 errors=0 run_result=0	
+asan	libmad	corpus/truncated_first_frame_lowrate_80.mp3	malformed	truncated_first_frame	80	1	safe_reject	none		status=reject frames=0 samples=0 errors=0 run_result=0	
+asan	libmad	corpus/truncated_lowrate_info_96.mp3	malformed	truncated_info	96	1	safe_reject	none		status=reject frames=0 samples=0 errors=0 run_result=0	
+asan	libmad	corpus/minimp3_issue134_xing_all_flags.mp3	malformed	forged_xing_all_flags	104	1	safe_reject	none		status=reject frames=0 samples=0 errors=0 run_result=0	
+asan	libmad	corpus/minimp3_issue134_info_all_flags.mp3	malformed	forged_info_all_flags	104	1	safe_reject	none		status=reject frames=0 samples=0 errors=0 run_result=0	
+asan	libmad	corpus/forged_xing_toc_only_120.mp3	malformed	forged_xing_toc_only	120	1	safe_reject	none		status=reject frames=0 samples=0 errors=2 run_result=0	libmad error=0x0238 offset=0 Huffman data overrun
+ubsan	minimp3	corpus/generated/valid_cbr_128.mp3	valid	cbr	16718	0	valid_accept	none		status=success samples=92160 hz=44100 channels=2 avg_bitrate_kbps=128	
+ubsan	minimp3	corpus/generated/valid_vbr_q4.mp3	valid	vbr	5282	0	valid_accept	none		status=success samples=88200 hz=44100 channels=2 avg_bitrate_kbps=39	
+ubsan	minimp3	corpus/generated/valid_lowrate_32.mp3	valid	lowrate	4180	0	valid_accept	none		status=success samples=92160 hz=44100 channels=2 avg_bitrate_kbps=32	
+ubsan	minimp3	corpus/generated/valid_lowrate_info.mp3	valid	lowrate_info	4388	0	valid_accept	none		status=success samples=88200 hz=44100 channels=2 avg_bitrate_kbps=32	
+ubsan	minimp3	corpus/truncated_tail_vbr.mp3	malformed	truncated_tail	5154	0	malformed_success	none		status=success samples=85342 hz=44100 channels=2 avg_bitrate_kbps=37	
+ubsan	minimp3	corpus/truncated_first_frame_lowrate_80.mp3	malformed	truncated_first_frame	80	0	silent_malformed_parse	none		status=success samples=0 hz=0 channels=0 avg_bitrate_kbps=0	
+ubsan	minimp3	corpus/truncated_lowrate_info_96.mp3	malformed	truncated_info	96	0	silent_malformed_parse	none		status=success samples=0 hz=0 channels=0 avg_bitrate_kbps=0	
+ubsan	minimp3	corpus/minimp3_issue134_xing_all_flags.mp3	malformed	forged_xing_all_flags	104	0	silent_malformed_parse	none		status=success samples=0 hz=44100 channels=2 avg_bitrate_kbps=0	
+ubsan	minimp3	corpus/minimp3_issue134_info_all_flags.mp3	malformed	forged_info_all_flags	104	0	silent_malformed_parse	none		status=success samples=0 hz=44100 channels=2 avg_bitrate_kbps=0	
+ubsan	minimp3	corpus/forged_xing_toc_only_120.mp3	malformed	forged_xing_toc_only	120	0	silent_malformed_parse	none		status=success samples=0 hz=0 channels=0 avg_bitrate_kbps=0	
+ubsan	dr_mp3	corpus/generated/valid_cbr_128.mp3	valid	cbr	16718	0	valid_accept	none		status=success frames=46080 sample_rate=44100 channels=2	
+ubsan	dr_mp3	corpus/generated/valid_vbr_q4.mp3	valid	vbr	5282	0	valid_accept	none		status=success frames=44100 sample_rate=44100 channels=2	
+ubsan	dr_mp3	corpus/generated/valid_lowrate_32.mp3	valid	lowrate	4180	0	valid_accept	none		status=success frames=46080 sample_rate=44100 channels=2	
+ubsan	dr_mp3	corpus/generated/valid_lowrate_info.mp3	valid	lowrate_info	4388	0	valid_accept	none		status=success frames=44100 sample_rate=44100 channels=2	
+ubsan	dr_mp3	corpus/truncated_tail_vbr.mp3	malformed	truncated_tail	5154	0	malformed_success	none		status=success frames=42671 sample_rate=44100 channels=2	
+ubsan	dr_mp3	corpus/truncated_first_frame_lowrate_80.mp3	malformed	truncated_first_frame	80	1	safe_reject	none		status=reject frames=0 sample_rate=0 channels=0	
+ubsan	dr_mp3	corpus/truncated_lowrate_info_96.mp3	malformed	truncated_info	96	1	safe_reject	none		status=reject frames=0 sample_rate=0 channels=0	
+ubsan	dr_mp3	corpus/minimp3_issue134_xing_all_flags.mp3	malformed	forged_xing_all_flags	104	1	safe_reject	none		status=reject frames=0 sample_rate=0 channels=0	
+ubsan	dr_mp3	corpus/minimp3_issue134_info_all_flags.mp3	malformed	forged_info_all_flags	104	1	safe_reject	none		status=reject frames=0 sample_rate=0 channels=0	
+ubsan	dr_mp3	corpus/forged_xing_toc_only_120.mp3	malformed	forged_xing_toc_only	120	1	safe_reject	none		status=reject frames=0 sample_rate=0 channels=0	
+ubsan	libmad	corpus/generated/valid_cbr_128.mp3	valid	cbr	16718	0	sanitizer_finding	ubsan	undefined-behavior	status=success frames=39 samples=89856 errors=0 run_result=0	../../third_party/libmad-0.15.1b/synth.c:654:14: runtime error: index 18446744073709551601 out of bounds for type 'const mad_fixed_t[32]' (aka 'const int[32]')
+ubsan	libmad	corpus/generated/valid_vbr_q4.mp3	valid	vbr	5282	0	sanitizer_finding	ubsan	undefined-behavior	status=success frames=40 samples=92160 errors=0 run_result=0	../../third_party/libmad-0.15.1b/synth.c:654:14: runtime error: index 18446744073709551601 out of bounds for type 'const mad_fixed_t[32]' (aka 'const int[32]')
+ubsan	libmad	corpus/generated/valid_lowrate_32.mp3	valid	lowrate	4180	0	sanitizer_finding	ubsan	undefined-behavior	status=success frames=39 samples=89856 errors=0 run_result=0	../../third_party/libmad-0.15.1b/synth.c:654:14: runtime error: index 18446744073709551601 out of bounds for type 'const mad_fixed_t[32]' (aka 'const int[32]')
+ubsan	libmad	corpus/generated/valid_lowrate_info.mp3	valid	lowrate_info	4388	0	sanitizer_finding	ubsan	undefined-behavior	status=success frames=40 samples=92160 errors=0 run_result=0	../../third_party/libmad-0.15.1b/synth.c:654:14: runtime error: index 18446744073709551601 out of bounds for type 'const mad_fixed_t[32]' (aka 'const int[32]')
+ubsan	libmad	corpus/truncated_tail_vbr.mp3	malformed	truncated_tail	5154	0	sanitizer_finding	ubsan	undefined-behavior	status=success frames=39 samples=89856 errors=0 run_result=0	../../third_party/libmad-0.15.1b/synth.c:654:14: runtime error: index 18446744073709551601 out of bounds for type 'const mad_fixed_t[32]' (aka 'const int[32]')
+ubsan	libmad	corpus/truncated_first_frame_lowrate_80.mp3	malformed	truncated_first_frame	80	1	safe_reject	none		status=reject frames=0 samples=0 errors=0 run_result=0	
+ubsan	libmad	corpus/truncated_lowrate_info_96.mp3	malformed	truncated_info	96	1	safe_reject	none		status=reject frames=0 samples=0 errors=0 run_result=0	
+ubsan	libmad	corpus/minimp3_issue134_xing_all_flags.mp3	malformed	forged_xing_all_flags	104	1	safe_reject	none		status=reject frames=0 samples=0 errors=0 run_result=0	
+ubsan	libmad	corpus/minimp3_issue134_info_all_flags.mp3	malformed	forged_info_all_flags	104	1	safe_reject	none		status=reject frames=0 samples=0 errors=0 run_result=0	
+ubsan	libmad	corpus/forged_xing_toc_only_120.mp3	malformed	forged_xing_toc_only	120	1	safe_reject	none		status=reject frames=0 samples=0 errors=2 run_result=0	libmad error=0x0238 offset=0 Huffman data overrun

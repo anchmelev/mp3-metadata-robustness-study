@@ -1,0 +1,33 @@
+{
+  "asan::minimp3": {
+    "valid_accept": 4,
+    "malformed_success": 1,
+    "silent_malformed_parse": 3,
+    "sanitizer_finding": 2
+  },
+  "asan::dr_mp3": {
+    "valid_accept": 4,
+    "malformed_success": 1,
+    "safe_reject": 3,
+    "sanitizer_finding": 2
+  },
+  "asan::libmad": {
+    "valid_accept": 4,
+    "malformed_success": 1,
+    "safe_reject": 5
+  },
+  "ubsan::minimp3": {
+    "valid_accept": 4,
+    "malformed_success": 1,
+    "silent_malformed_parse": 5
+  },
+  "ubsan::dr_mp3": {
+    "valid_accept": 4,
+    "malformed_success": 1,
+    "safe_reject": 5
+  },
+  "ubsan::libmad": {
+    "sanitizer_finding": 5,
+    "safe_reject": 5
+  }
+}
